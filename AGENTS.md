@@ -5,7 +5,7 @@ Signed lists of game log lines Mortar hides in its Console by default, one file 
 ## Layout
 
 - `lists/<game>.json`: `{"game": "...", "entries": [...]}`, each entry with `source` and `label` required and `text` and `object` optional.
-- `Makefile`: `make gate` runs a `jq` check over every list: `game` present, `entries` an array, and a non-empty `source` and `label` on each entry. It stops at the first bad file.
+- `Makefile`: `make gate` runs `scripts/check-lists.test.sh`, which runs `scripts/check-lists.sh` (jq: `game` equals the file name, entries valid, `source` and `label` non-empty strings) over every list and its own negative cases. It stops at the first bad file.
 - `.github/workflows/publish.yml`: on a push to `main` that changes a list, stamps a serial, minifies, signs with the `MORTAR_UPDATE_KEY` secret and uploads `<game>.json`, `.sig` and `.v2.sig` to the `lists` release. `ci.yml` runs the gate.
 
 ## Gate

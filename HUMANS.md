@@ -14,7 +14,7 @@ Check the lists:
 make gate
 ```
 
-That runs a `jq` check over every file in `lists/`: `game` present, `entries` an array, and a non-empty `source` and `label` on each entry. It stops at the first bad file.
+That runs the check README.md lists for each file in `lists/` and stops at the first bad one.
 
 ## Install
 

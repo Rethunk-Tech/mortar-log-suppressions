@@ -44,7 +44,7 @@ Install, field rules, and publish notes are in [HUMANS.md](HUMANS.md).
 
 - One JSON list per game under `lists/`.
 - Mortar downloads each list and checks its signature before hiding those Console lines.
-- `make gate` runs a `jq` check: `game` present, `entries` an array, and a non-empty `source` and `label` on each entry.
+- `make gate` runs a `jq` check on each list: `game` equals the file name, `serial` is a nonzero number, `entries` is an array, `source` and `label` are non-empty strings on each entry, and `text` and `object` are strings when present.
 - A list change on `main` publishes the signed files to the `lists` release.
 
 ## Documentation
